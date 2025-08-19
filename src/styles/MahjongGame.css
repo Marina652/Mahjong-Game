@@ -1,0 +1,51 @@
+.mahjong-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.game-board {
+  position: relative;
+  width: 480px;
+  height: 320px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  overflow: hidden;
+  perspective: 1000px;
+}
+
+.game-board::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (max-width: 768px) {
+  .mahjong-game {
+    gap: 1rem;
+  }
+  
+  .game-board {
+    width: 360px;
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-board {
+    width: 300px;
+    height: 200px;
+  }
+}
